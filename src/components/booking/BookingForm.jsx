@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,29 +20,18 @@ export default function BookingForm({ cityName = "your area" }) {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [submitError, setSubmitError] = useState('');
-    const [bookedSlots, setBookedSlots] = useState([]);
+    const dateKey = formData.appointment_date ? format(formData.appointment_date, 'yyyy-MM-dd') : '';
+    const availability = useQuery({
+        queryKey: ['bookingAvailability', dateKey],
+        queryFn: async () => (await base44.functions.invoke('saveAppointment', { action: 'availability', appointment_date: dateKey })).data.bookedSlots,
+        enabled: Boolean(dateKey),
+    });
 
     const handleInputChange = (field, value) =>
         setFormData(prev => ({ ...prev, [field]: value }));
 
-    const handleDateChange = async (date) => {
-        handleInputChange('appointment_date', date);
-        handleInputChange('time_slot', ''); // reset slot when date changes
-        if (date) {
-            try {
-                const dateStr = format(date, 'yyyy-MM-dd');
-                const existing = await base44.entities.Appointment.filter({
-                    appointment_date: dateStr,
-                    status: { $in: ['pending', 'confirmed'] }
-                });
-                setBookedSlots(existing.map(a => a.time_slot));
-            } catch {
-                setBookedSlots([]);
-            }
-        }
-    };
-
-    const canProceed = formData.service_type && formData.appointment_date && formData.time_slot;
+    const handleDateChange = (date) => setFormData(prev => ({ ...prev, appointment_date: date, time_slot: '' }));
+    const canProceed = formData.service_type && dateKey && formData.time_slot && availability.isSuccess;
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -61,12 +51,8 @@ export default function BookingForm({ cityName = "your area" }) {
         };
 
         try {
-            // Try direct SDK first, fallback to backend function for reliability
-            try {
-                await base44.entities.Appointment.create(appointmentData);
-            } catch {
-                await base44.functions.invoke('saveAppointment', appointmentData);
-            }
+            await base44.functions.invoke('saveAppointment', appointmentData);
+            availability.refetch();
         } catch (err) {
             console.error("Booking error", err);
             setSubmitError("We couldn't book your appointment. Please try again or call us at (626) 343-6028.");
@@ -119,11 +105,11 @@ export default function BookingForm({ cityName = "your area" }) {
                 <div className="bookingStep1 space-y-5 animate-in fade-in duration-300">
                     <ServiceTypeSelect selectedService={formData.service_type} onSelectService={(v) => handleInputChange('service_type', v)} />
                     <BookingCalendar selectedDate={formData.appointment_date} onSelectDate={handleDateChange} />
-                    <TimeSlotPicker
+                    {dateKey && (availability.isPending ? <p role="status" className="bookingAvailability text-sm text-white">Checking available times…</p> : availability.isError ? <div className="bookingAvailability space-y-2"><p role="alert" className="text-sm text-white">Could not load available times.</p><Button type="button" variant="outline" className="min-h-11" onClick={() => availability.refetch()}>Retry</Button></div> : <TimeSlotPicker
                         selectedSlot={formData.time_slot}
                         onSelectSlot={(v) => handleInputChange('time_slot', v)}
-                        bookedSlots={bookedSlots}
-                    />
+                        bookedSlots={availability.data}
+                    />)}
                     <Button type="button" disabled={!canProceed} onClick={() => setStep(2)}
                         className="bookingNextBtn w-full font-bold text-sm h-12 rounded-xl bg-[#c45d2c] hover:bg-[#a94e25] text-white shadow-lg shadow-[#c45d2c]/20 transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed">
                         Continue →

@@ -7,7 +7,7 @@ const statusColors = { new: 'bg-blue-100 text-blue-800', contacted: 'bg-yellow-1
 const services = { landscape_design: 'Landscape Design', lawn_care: 'Lawn Care', tree_shrub_care: 'Tree & Shrub Care' };
 const budgets = { under_5k: 'Under $5,000', '5k_10k': '$5,000–$10,000', '10k_25k': '$10,000–$25,000', '25k_50k': '$25,000–$50,000', over_50k: 'Over $50,000' };
 const readable = value => value?.replaceAll('_', ' ');
-const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeStyle: 'short' });
+const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/Los_Angeles' });
 
 export default function InquiryCard({ lead, onUpdate, selected, selectionDisabled, onSelect }) {
     const id = useId();
@@ -25,7 +25,7 @@ export default function InquiryCard({ lead, onUpdate, selected, selectionDisable
                 <header className="inquiryCardHeader flex items-start justify-between gap-2">
                     <div className="min-w-0 space-y-1">
                         <h2 id={`${id}-name`} className="inquiryCardName text-xl font-bold">{lead.name}</h2>
-                        <p className="inquiryCardDate flex items-center gap-1.5 text-xs text-muted-foreground"><Calendar className="size-4 shrink-0" aria-hidden="true" />{lead.created_date ? <time dateTime={lead.created_date}>{dateFormat.format(new Date(lead.created_date))}</time> : 'Date not recorded'}</p>
+                        <p className="inquiryCardDate flex items-center gap-1.5 text-xs text-muted-foreground"><Calendar className="size-4 shrink-0" aria-hidden="true" />{lead.created_date ? <time dateTime={lead.created_date}>{dateFormat.format(new Date(lead.created_date))} Pacific</time> : 'Date not recorded'}</p>
                     </div>
                     <div className="inquiryCardSelection flex shrink-0 items-center gap-1">
                         <span className={`inquiryCardStatus rounded-full px-2.5 py-1 text-xs font-semibold capitalize ${statusColors[status] || statusColors.new}`}>{status}</span>
