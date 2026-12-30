@@ -150,7 +150,7 @@ export default function Layout({ children }) {
               aria-label="Outright Landscape Home">
 
               <img
-              src="/images/outright-landscape-logo-256.jpg"
+              src="/images/c125bb3e8_OutrightLandscapeConstructionEmblem1.png"
               alt="Outright Landscape Construction Logo"
               className="h-16 sm:h-[74px] xl:h-20 w-auto object-contain group-hover:scale-105 transition-transform duration-200"
               width="122"
@@ -215,7 +215,7 @@ export default function Layout({ children }) {
                 <div className="flex flex-col h-full">
                   <div className="mobileMenuHeader text-center pb-6 border-b border-[#333] mt-6">
                     <img
-                      src="/images/outright-landscape-logo-256.jpg"
+                      src="/images/c125bb3e8_OutrightLandscapeConstructionEmblem1.png"
                       alt="Outright Landscape Construction Logo"
                       className="w-14 h-14 mx-auto mb-3"
                       width="56"
@@ -267,7 +267,7 @@ export default function Layout({ children }) {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
             <div>
               <img
-                src="/images/outright-landscape-logo-256.jpg"
+                src="/images/c125bb3e8_OutrightLandscapeConstructionEmblem1.png"
                 alt="Outright Landscape Construction Logo"
                 className="footerLogo h-14 w-auto mb-4"
                 width="56"
