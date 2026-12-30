@@ -82,7 +82,6 @@
   },
   "required": [
     "name",
-    "email",
     "message"
   ],
   "rls": {

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { createPageUrl } from "@/utils";
 import GlobalLocalBusinessSchema from "@/components/GlobalLocalBusinessSchema";
 import Analytics from "@/components/Analytics";
+import MobileCallBar from "@/components/MobileCallBar";
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 
@@ -103,7 +104,7 @@ export default function Layout({ children }) {
 
 
   return (
-    <div className="min-h-screen bg-white" role="document">
+    <div className="min-h-screen bg-white pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0" role="document">
       <GlobalLocalBusinessSchema />
       <Analytics />
 
@@ -373,6 +374,7 @@ export default function Layout({ children }) {
           </div>
         </div>
       </footer>
+      <MobileCallBar />
     </div>);
 
 }

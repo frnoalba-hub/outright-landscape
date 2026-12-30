@@ -60,7 +60,7 @@ export default function Irrigation() {
     return (
         <>
             <SEOHead
-                title="Irrigation & Sprinkler Repair | La Verne, San Dimas, Glendora CA"
+                title="Sprinkler & Irrigation Repair | Outright Landscape Construction"
                 description="Sprinkler repair, irrigation valve service, and drip-system installation in La Verne, San Dimas, and Glendora. C-27 contractor, CSLB #1073845. Call (626) 343-6028."
                 canonicalUrl="https://outrightlandscape.com/Irrigation"
                 keywords="irrigation repair, sprinkler repair, irrigation valve repair, drip irrigation, sprinkler system repair, la verne irrigation, san dimas sprinkler repair, glendora irrigation"
@@ -87,9 +87,8 @@ export default function Irrigation() {
                                 <span className="text-[#8fbc8b] text-xs font-semibold tracking-wide uppercase">San Gabriel Valley</span>
                             </div>
                             <h1 id="irrigation-hero-heading" className="irrigationHeroHeadline text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white leading-[1.08] tracking-tight">
-                                <span className="font-light">Sprinkler &</span><br />
-                                <span className="font-bold text-[#c45d2c]">Irrigation Repair</span><br />
-                                <span className="font-light">Services</span>
+                                <span className="font-light">Sprinkler &amp;</span>{' '}
+                                <span className="font-bold text-[#c45d2c]">Irrigation Repair</span>
                             </h1>
                             <p className="irrigationHeroSubtitle text-[#a09a90] text-base sm:text-lg leading-relaxed max-w-md">
                                 Covina-based irrigation contractor serving the San Gabriel Valley since {GEO_STATS.foundingYear}. California C-27 license #1073845.

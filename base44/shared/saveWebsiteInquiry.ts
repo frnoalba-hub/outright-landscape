@@ -12,8 +12,9 @@ export async function saveWebsiteInquiry(req) {
     if (typeof value !== 'string' || value.length > maximum) return Response.json({ error: `Invalid ${key}` }, { status: 400 });
     if (value.trim()) inquiry[key] = value.trim();
   }
-  if (!inquiry.name || !validEmail(inquiry.email) || !inquiry.message) {
-    return Response.json({ error: 'Name, valid email and project message are required.' }, { status: 400 });
+  const phoneOnly = !inquiry.email && inquiry.preferred_contact === 'phone' && (inquiry.phone?.replace(/\D/g, '').length ?? 0) >= 7;
+  if (!inquiry.name || !inquiry.message || !(phoneOnly || validEmail(inquiry.email))) {
+    return Response.json({ error: 'Name, project message and either a valid email or a phone number are required.' }, { status: 400 });
   }
   const client = createClientFromRequest(req).asServiceRole;
   let record;

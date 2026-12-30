@@ -37,6 +37,7 @@ import FAQSchema from '@/components/FAQSchema';
 import ContactForm from '@/components/ContactForm';
 
 import HomeHero from '@/components/home/HomeHero';
+import HomeQuoteForm from '@/components/home/HomeQuoteForm';
 import HomeServices from '@/components/home/HomeServices';
 import HomeProcess from '@/components/home/HomeProcess';
 import HomePortfolio from '@/components/home/HomePortfolio';
@@ -151,6 +152,8 @@ export default function Home() {
                 totalReviewCount={reviewsData?.totalReviewCount}
                 averageRating={reviewsData?.averageRating}
             />
+
+            <HomeQuoteForm />
 
             {/* ── 2. FACTS BAR ── */}
             <section className="statsSection py-0 bg-[#f5f0e8] border-b border-[#e0d8cc]" aria-label="Company statistics">
